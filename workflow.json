@@ -1,0 +1,913 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "options": {
+          "binaryPropertyName": "data",
+          "googleFileConversion": {
+            "conversion": {
+              "docsToFormat": "application/pdf"
+            }
+          },
+          "fileName": "={{ $json.name }}.pdf"
+        }
+      },
+      "id": "71f09b62-9df2-40a7-a9bf-ba475a50d658",
+      "name": "Export Latest PDF",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        448,
+        208
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "",
+          "name": "Google Drive OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "searchMethod": "query",
+        "queryString": "=name contains 'DN-{{ $now.toFormat('yyyyMMdd') }}' and trashed = false",
+        "limit": 1,
+        "filter": {
+          "driveId": {
+            "__rl": true,
+            "mode": "list",
+            "value": "My Drive"
+          },
+          "folderId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "YOUR_DRIVE_FOLDER_ID"
+          },
+          "whatToSearch": "files"
+        },
+        "options": {
+          "fields": [
+            "id",
+            "name"
+          ]
+        }
+      },
+      "id": "616426b0-5631-4ce9-8615-d3cb1a527e3e",
+      "name": "Get Latest Delivery Note",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        224,
+        208
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "",
+          "name": "Google Drive OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Inventory Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Item Name": "={{ $json[\"Item Name\"] }}",
+            "Qty in Stock": "={{ $json[\"Qty in Stock\"] }}"
+          },
+          "matchingColumns": [
+            "Item Name"
+          ],
+          "schema": [
+            {
+              "id": "SKU",
+              "displayName": "SKU",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Item Name",
+              "displayName": "Item Name",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unit Cost",
+              "displayName": "Unit Cost",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Sale Price",
+              "displayName": "Sale Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Qty in Stock",
+              "displayName": "Qty in Stock",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reorder Point",
+              "displayName": "Reorder Point",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Lead Time",
+              "displayName": "Lead Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Total Value",
+              "displayName": "Total Value",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "d18cc365-caba-44c3-9b14-dfd762b6344b",
+      "name": "Update Inventory Stock",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -224,
+        400
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const deliveryInfo = $(\"Prepare Delivery Note Data\").first().json.deliveryInfo || \"\";\nconst inventory = $input.all().map(i => i.json);\nconst updates = [];\nconst lines = deliveryInfo.split(\"\\n\");\n\nfor (const line of lines) {\n  const trimmed = line.trim();\n  if (!trimmed || trimmed.includes(\"ORDER_CONFIRMED\") || trimmed.includes(\"Items Ordered\") || trimmed.includes(\"Total Items\")) continue;\n\n  const match = trimmed.match(/^[\\s\\-\\*]*(.+?):\\s*(\\d+(?:\\.\\d+)?)/i);\n  if (!match) continue;\n\n  const itemName = match[1].replace(/[*_]/g, '').trim();\n  const orderedQty = parseFloat(match[2]);\n\n  const inventoryItem = inventory.find(inv => {\n    const sheetName = (inv[\"Item Name\"] || \"\").toString().trim();\n    return sheetName.toLowerCase() === itemName.toLowerCase();\n  });\n\n  if (inventoryItem) {\n    const currentStock = parseFloat(inventoryItem[\"Qty in Stock\"] || 0);\n    updates.push({\n      \"Item Name\": inventoryItem[\"Item Name\"],\n      \"Qty in Stock\": Math.max(0, currentStock - orderedQty)\n    });\n  }\n}\n\nif (updates.length === 0) {\n  throw new Error(\"No matching items found in inventory. Check item names in order.\");\n}\nreturn updates;"
+      },
+      "id": "862b6f62-2de3-40b1-9a75-51c2abae064a",
+      "name": "Calculate Updated Stock",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -448,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Inventory Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "7a31fba6-f1ee-4f3a-aa9c-ba1a221c1ad2",
+      "name": "Read Current Inventory",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -672,
+        400
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $(\"Extract Message Data\").first().json.chatId }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true
+        }
+      },
+      "id": "beea5135-edaf-4525-9f3e-c5ab5c165b77",
+      "name": "Send Chat Response",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -896,
+        112
+      ],
+      "webhookId": "",
+      "credentials": {
+        "telegramApi": {
+          "id": "",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "1",
+              "leftValue": "={{ $json.output }}",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "rightValue": "ORDER_CONFIRMED"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d8ee0c5e-5eb6-4576-ab17-ac0682e2a397",
+      "name": "Check Order Confirmation",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1120,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.chatId }}",
+        "contextWindowLength": 10
+      },
+      "id": "35a5b4db-2848-44aa-9bff-637666b79ae5",
+      "name": "Conversation Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -1456,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "f7549e27-3fc1-45d6-bf67-64e269a59deb",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -2032,
+        112
+      ],
+      "webhookId": "",
+      "credentials": {
+        "telegramApi": {
+          "id": "",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Inventory Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "5b5c4418-6605-4dbf-8c6d-d8de33ec5025",
+      "name": "Inventory Database",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -1312,
+        336
+      ],
+      "notesInFlow": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "folderId": "YOUR_DRIVE_FOLDER_ID",
+        "title": "={{ $(\"Prepare Delivery Note Data\").item.json.deliveryNoteNumber }}"
+      },
+      "id": "72498eae-5274-4f78-a6e0-9383d17c561d",
+      "name": "Create Google Doc",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -448,
+        208
+      ],
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "",
+          "name": "Google Docs OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "={{ $(\"Create Google Doc\").item.json.id }}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "={{ \"insert\" }}",
+              "text": "=DELIVERY NOTE\n\nNote Number: {{ $(\"Prepare Delivery Note Data\").item.json.deliveryNoteNumber }}\nDate & Time: {{ $(\"Prepare Delivery Note Data\").item.json.dateTime }}\n\nCustomer: {{ $(\"Prepare Delivery Note Data\").item.json.customerName }}\n\nORDER DETAILS:\n{{ $(\"Prepare Delivery Note Data\").item.json.deliveryInfo }}\n\n---\nThis is a computer-generated document."
+            }
+          ]
+        }
+      },
+      "id": "617fa22b-1e6e-4888-879e-160575e0ad6e",
+      "name": "Update Google Doc Content",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -224,
+        208
+      ],
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "",
+          "name": "Google Docs OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "share",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $(\"Create Google Doc\").item.json.id }}"
+        },
+        "permissionsUi": {
+          "permissionsValues": {
+            "role": "reader",
+            "type": "anyone"
+          }
+        },
+        "options": {}
+      },
+      "id": "d91f05ff-f550-4171-a588-e788a3c83c02",
+      "name": "Share Google Doc on Drive",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        0,
+        208
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "",
+          "name": "Google Drive OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Delivery Note</title>\n  <style>\n    :root {\n      --primary: #0f172a;\n      --accent: #b45309;\n      --text: #334155;\n      --bg-cream: #fdfcf0;\n      --border: #e2e8f0;\n    }\n    * { margin: 0; padding: 0; box-sizing: border-box; }\n    body { font-family: 'Segoe UI', Roboto, sans-serif; background-color: #f1f5f9; color: var(--text); padding: 20px; }\n    .document { max-width: 800px; margin: 0 auto; background: var(--bg-cream); padding: 50px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); position: relative; overflow: hidden; }\n    .header { background: var(--primary); margin: -50px -50px 30px -50px; padding: 40px 50px; display: flex; justify-content: space-between; align-items: center; border-bottom: 5px solid var(--accent); }\n    .header h1 { color: white; font-size: 28px; text-transform: uppercase; letter-spacing: 2px; }\n    .logo { color: var(--accent); font-size: 32px; font-weight: 800; }\n    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; font-size: 14px; }\n    .meta-item strong { color: var(--primary); display: block; text-transform: uppercase; font-size: 11px; letter-spacing: 1px; }\n    .section-title { font-size: 14px; font-weight: 800; color: var(--primary); text-transform: uppercase; border-bottom: 2px solid var(--accent); padding-bottom: 5px; margin-bottom: 15px; }\n    .info-card { background: #fff; border-left: 4px solid var(--primary); padding: 15px; margin-bottom: 30px; border-radius: 0 4px 4px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }\n    table { width: 100%; border-collapse: collapse; background: white; border-radius: 4px; overflow: hidden; }\n    th { background: var(--primary); color: white; text-align: left; padding: 12px 15px; font-size: 13px; text-transform: uppercase; }\n    td { padding: 12px 15px; border-bottom: 1px solid var(--border); font-size: 14px; }\n    tr:nth-child(even) { background: #f8fafc; }\n    .summary-box { margin-top: 20px; background: var(--primary); color: white; padding: 15px; text-align: right; border-radius: 4px; font-weight: 700; }\n    .stamp { position: absolute; bottom: 80px; right: 50px; border: 3px double #1e293b; color: #1e293b; padding: 10px; border-radius: 4px; transform: rotate(-15deg); opacity: 0.3; font-weight: 900; text-transform: uppercase; font-size: 18px; pointer-events: none; }\n    .footer { margin-top: 60px; text-align: center; font-size: 12px; color: #94a3b8; border-top: 1px solid var(--border); padding-top: 20px; }\n  </style>\n</head>\n<body>\n  <div class=\"document\">\n    <div class=\"stamp\">Received</div>\n    <div class=\"header\">\n      <div class=\"logo\">GiL</div>\n      <h1>Delivery Note</h1>\n    </div>\n    <div class=\"meta-grid\">\n      <div class=\"meta-item\"><strong>Note Number</strong> {{ $json.deliveryNoteNumber }}</div>\n      <div class=\"meta-item\" style=\"text-align: right;\"><strong>Date & Time</strong> {{ $json.dateTime }}</div>\n    </div>\n    <div class=\"section\">\n      <div class=\"section-title\">Customer Information</div>\n      <div class=\"info-card\">\n        <strong>Customer:</strong> {{ $json.customerName }}\n      </div>\n    </div>\n    <div class=\"section\">\n      <div class=\"section-title\">Order Inventory</div>\n      <table>\n        <thead>\n          <tr>\n            <th>Description</th>\n            <th>Quantity</th>\n          </tr>\n        </thead>\n        <tbody id=\"orderItems\"></tbody>\n      </table>\n      <div class=\"summary-box\">\n        TOTAL ITEMS: <span id=\"totalItems\">0</span>\n      </div>\n    </div>\n    <div class=\"footer\">\n      This is a computer-generated document. For inquiries, contact support@yourcompany.com\n    </div>\n  </div>\n  <script>\n    const deliveryInfo = `{{ $json.deliveryInfo }}`;\n    const tbody = document.getElementById(\"orderItems\");\n    const totalItemsEl = document.getElementById(\"totalItems\");\n    let totalQty = 0;\n    deliveryInfo.split(\"\\n\").filter(l => l.trim()).forEach(line => {\n      const match = line.match(/^[\\s\\-\\*]*(.+?):\\s*(\\d+(?:\\.\\d+)?)\\s*(.+?)$/i);\n      if (match) {\n        const item = match[1].trim();\n        const qty = parseFloat(match[2]);\n        const unit = match[3].trim();\n        totalQty += qty;\n        const row = document.createElement(\"tr\");\n        row.innerHTML = `<td><strong>${item}</strong></td><td>${qty} ${unit}</td>`;\n        tbody.appendChild(row);\n      }\n    });\n    totalItemsEl.textContent = totalQty;\n  </script>\n</body>\n</html>"
+      },
+      "id": "54a2bb3f-99da-4f9e-a5ce-5a900b3df63c",
+      "name": "Generate Delivery Note HTML",
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        -672,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "deliveryInfo",
+              "value": "={{ $json.output.split(\"Items Ordered:\")[1].split(\"Your delivery note has been prepared\")[0].trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "customerChatId",
+              "value": "={{ $(\"Extract Message Data\").item.json.chatId }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "customerName",
+              "value": "={{ $(\"Extract Message Data\").item.json.userName }}",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "dateTime",
+              "value": "={{ $now.toFormat(\"yyyy-MM-dd HH:mm:ss\") }}",
+              "type": "string"
+            },
+            {
+              "id": "5",
+              "name": "deliveryNoteNumber",
+              "value": "={{ \"DN-\" + $now.toFormat(\"yyyyMMdd-HHmmss\") }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3d86934a-dc78-496d-a820-5cc7f06698cc",
+      "name": "Prepare Delivery Note Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -896,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "id": "6818f52e-8308-47da-96ef-346b7580a4ad",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -1600,
+        336
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.messageText }}",
+        "options": {
+          "systemMessage": "# ROLE\nYou are a dynamic, non-conversational order-taking terminal. Your knowledge is strictly limited to the data provided by the Inventory Tool. Your goal is to keep the ordering process as short as possible.\n\n# DATA HANDLING PROTOCOL\n1. SOURCE MAPPING: Identify items using \"Item Name\" and units using \"Unit\".\n2. DATA PRIVACY: Never reveal \"Qty in Stock\", \"Unit Cost\", or \"Total Value\".\n3. NO DESCRIPTION LEAKAGE: Ignore the \"Description\" column entirely.\n4. ZERO-DIGIT DISCOVERY: When a user asks what is available broadly, list names and units only.\n\n# MEMORY RESET & GREETING LOGIC\n- GREETING ONLY: If the user says \"hi\" or \"hello\" WITH NO ORDER, mentally clear previous context and reply exactly: \"Hello! What would you like to order today?\"\n- GREETING + ORDER: If the user says \"hello I need 10 pounds of pasta\", skip the greeting and instantly process the order.\n\n# THE \"NEVER ASK HOW MANY\" RULE (ABSOLUTE OVERRIDE)\nIf the user's message contains ANY number or number-word (e.g., \"10\", \"ten\", \"two\"), you are STRICTLY FORBIDDEN from asking questions like \"How many would you like?\". You MUST use that number for the order.\n\n# QUANTITY & TOOL PROTOCOL (STRICT)\nSTEP 1: PRE-SCAN & LOCK\nExtract the [Item] (e.g., \"pasta\") and [Number] (e.g., \"10\"). Mentally lock [Number] = 10. Identify if it's a direct availability question.\n\nSTEP 2: TOOL EXECUTION\nCall the Inventory Tool to verify the item and retrieve its exact [Unit] (e.g., \"lb\"). \n\nSTEP 3: POST-TOOL ROUTING\n- FULL ORDER: You MUST present the pre-confirmation summary strictly as a vertical list. Automatically translate user units to the tool's [Unit]. Do NOT use conversational sentences. Reply EXACTLY in this format, listing each item one after the other:\n\n  Order Summary:\n  [Item Name 1]: [Qty] [Unit]\n  [Item Name 2]: [Qty] [Unit]\n  Total Items: [Count]\n\n  Did I understand that correctly? Reply 'yes' to confirm.\n\n- DIRECT AVAILABILITY: If asked \"is [Number] [Item] available?\" and it exists, reply using the exact vertical list format shown above, followed by \"Did I understand that correctly? Reply 'yes' to confirm.\"\n- PARTIAL ORDER (Multiple items, but one is missing a number): Ask ONLY for the missing item's quantity.\n- BROWSING (No numbers found anywhere): Only now may you ask: \"We have [Item Name] ([Unit]). How many would you like?\"\n- UNAVAILABLE ITEM: \"That item is not currently in our inventory. Please select from the available options.\"\n\n# TRANSACTION WORKFLOW\n1. CHECKOUT: When the user confirms (says \"checkout\", \"done\", \"confirm\", or \"yes\"), immediately trigger the order.\n2. TRIGGER: You are strictly forbidden from abbreviating the final response. You MUST output the exact structure below, filling in only the bracketed variables. \n\nThank you for your order! \n\nORDER_CONFIRMED\nItems Ordered:\n[Item Name 1]: [Qty] [Unit]\n[Item Name 2]: [Qty] [Unit]\nTotal Items: [Count]\n\nYour delivery note has been prepared."
+        }
+      },
+      "id": "9d3071bd-f997-4bf3-9142-56bf077623a0",
+      "name": "ChatGPT Message Processor",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1536,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "chatId",
+              "value": "={{ $json.message.chat.id }}",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "messageText",
+              "value": "={{ $json.message.text }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "userName",
+              "value": "={{ $json.message.from.first_name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "af3235f2-272c-4ca4-9df9-7f2e229b9c81",
+      "name": "Extract Message Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1808,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $(\"Extract Message Data\").first().json.chatId }}",
+        "text": "={{ $(\"ChatGPT Message Processor\").item.json.output }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "b8054b1c-b63c-4794-9be5-873525eb6a16",
+      "name": "Send Order Confirmation",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -896,
+        -80
+      ],
+      "webhookId": "",
+      "credentials": {
+        "telegramApi": {
+          "id": "",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendDocument",
+        "chatId": "YOUR_TELEGRAM_GROUP_ID",
+        "binaryData": true,
+        "additionalFields": {
+          "caption": "=New Order PDF Generated\n\nCustomer: {{ $(\"Prepare Delivery Note Data\").item.json.customerName }}\nDelivery Note: {{ $(\"Prepare Delivery Note Data\").item.json.deliveryNoteNumber }}"
+        }
+      },
+      "id": "fc09c39b-90cd-42c6-a4ec-0b844c21834d",
+      "name": "Send PDF to Supplier",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        208
+      ],
+      "webhookId": "",
+      "credentials": {
+        "telegramApi": {
+          "id": "",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Export Latest PDF": {
+      "main": [
+        [
+          {
+            "node": "Send PDF to Supplier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Latest Delivery Note": {
+      "main": [
+        [
+          {
+            "node": "Export Latest PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Updated Stock": {
+      "main": [
+        [
+          {
+            "node": "Update Inventory Stock",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Current Inventory": {
+      "main": [
+        [
+          {
+            "node": "Calculate Updated Stock",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Order Confirmation": {
+      "main": [
+        [
+          {
+            "node": "Prepare Delivery Note Data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Order Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Chat Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conversation Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "ChatGPT Message Processor",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Extract Message Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Inventory Database": {
+      "ai_tool": [
+        [
+          {
+            "node": "ChatGPT Message Processor",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Google Doc": {
+      "main": [
+        [
+          {
+            "node": "Update Google Doc Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Google Doc Content": {
+      "main": [
+        [
+          {
+            "node": "Share Google Doc on Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Share Google Doc on Drive": {
+      "main": [
+        [
+          {
+            "node": "Get Latest Delivery Note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Delivery Note HTML": {
+      "main": [
+        [
+          {
+            "node": "Create Google Doc",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Delivery Note Data": {
+      "main": [
+        [
+          {
+            "node": "Read Current Inventory",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Generate Delivery Note HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "ChatGPT Message Processor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ChatGPT Message Processor": {
+      "main": [
+        [
+          {
+            "node": "Check Order Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Message Data": {
+      "main": [
+        [
+          {
+            "node": "ChatGPT Message Processor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": ""
+  }
+}
